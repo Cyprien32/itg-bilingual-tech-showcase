@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Site rules
+- All visible copy is a {fr,en} pair rendered via usePrefs().t (src/lib/prefs.tsx); why: site must be fully bilingual.
+- Dark is the default theme (class on <html>, saved in localStorage); why: brand requirement.
+- Site content (services, clients) lives in src/lib/content.ts; why: single source for pages.

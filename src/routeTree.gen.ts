@@ -10,12 +10,36 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ReferencesRouteImport } from './routes/references'
 import { Route as ExpertisesIndexRouteImport } from './routes/expertises.index'
 import { Route as ExpertisesSlugRouteImport } from './routes/expertises.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
+  id: '/confidentialite',
+  path: '/confidentialite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferencesRoute = ReferencesRouteImport.update({
+  id: '/references',
+  path: '/references',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExpertisesIndexRoute = ExpertisesIndexRouteImport.update({
@@ -31,30 +55,68 @@ const ExpertisesSlugRoute = ExpertisesSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
+  '/references': typeof ReferencesRoute
   '/expertises/$slug': typeof ExpertisesSlugRoute
   '/expertises/': typeof ExpertisesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
+  '/references': typeof ReferencesRoute
   '/expertises/$slug': typeof ExpertisesSlugRoute
   '/expertises': typeof ExpertisesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/confidentialite': typeof ConfidentialiteRoute
+  '/contact': typeof ContactRoute
+  '/references': typeof ReferencesRoute
   '/expertises/$slug': typeof ExpertisesSlugRoute
   '/expertises/': typeof ExpertisesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/expertises/$slug' | '/expertises/'
+  fullPaths:
+    | '/'
+    | '/a-propos'
+    | '/confidentialite'
+    | '/contact'
+    | '/references'
+    | '/expertises/$slug'
+    | '/expertises/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/expertises/$slug' | '/expertises'
-  id: '__root__' | '/' | '/expertises/$slug' | '/expertises/'
+  to:
+    | '/'
+    | '/a-propos'
+    | '/confidentialite'
+    | '/contact'
+    | '/references'
+    | '/expertises/$slug'
+    | '/expertises'
+  id:
+    | '__root__'
+    | '/'
+    | '/a-propos'
+    | '/confidentialite'
+    | '/contact'
+    | '/references'
+    | '/expertises/$slug'
+    | '/expertises/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AProposRoute: typeof AProposRoute
+  ConfidentialiteRoute: typeof ConfidentialiteRoute
+  ContactRoute: typeof ContactRoute
+  ReferencesRoute: typeof ReferencesRoute
   ExpertisesSlugRoute: typeof ExpertisesSlugRoute
   ExpertisesIndexRoute: typeof ExpertisesIndexRoute
 }
@@ -66,6 +128,34 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confidentialite': {
+      id: '/confidentialite'
+      path: '/confidentialite'
+      fullPath: '/confidentialite'
+      preLoaderRoute: typeof ConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/references': {
+      id: '/references'
+      path: '/references'
+      fullPath: '/references'
+      preLoaderRoute: typeof ReferencesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/expertises/': {
@@ -87,6 +177,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AProposRoute: AProposRoute,
+  ConfidentialiteRoute: ConfidentialiteRoute,
+  ContactRoute: ContactRoute,
+  ReferencesRoute: ReferencesRoute,
   ExpertisesSlugRoute: ExpertisesSlugRoute,
   ExpertisesIndexRoute: ExpertisesIndexRoute,
 }
